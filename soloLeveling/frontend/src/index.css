@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Theme tokens ───────────────────────────────────────────────── */
+:root, [data-theme="dark"] {
+  --bg-page:    #0a0a0f;
+  --bg-card:    #12121a;
+  --bg-card2:   #0e0e18;
+  --bg-inset:   #1a1a27;
+  --bg-border:  #1e1e2e;
+  --bg-inset2:  #0d0d14;
+
+  --text-base:  #f3f4f6;
+  --text-muted: #9ca3af;
+  --text-dim:   #6b7280;
+  --text-faint: #4b5563;
+
+  --border:     #1e1e2e;
+  --border2:    #2e2e45;
+
+  --scrollbar-track: #0a0a0f;
+  --scrollbar-thumb: #2d2d44;
+  --scrollbar-hover: #7c3aed66;
+}
+
+[data-theme="light"] {
+  --bg-page:    #f5f5fa;
+  --bg-card:    #ffffff;
+  --bg-card2:   #ffffff;
+  --bg-inset:   #f0f0f8;
+  --bg-border:  #e2e8f0;
+  --bg-inset2:  #f0f0f8;
+
+  --text-base:  #111827;
+  --text-muted: #6b7280;
+  --text-dim:   #9ca3af;
+  --text-faint: #d1d5db;
+
+  --border:     #e2e8f0;
+  --border2:    #d1d5db;
+
+  --scrollbar-track: #f0f0f8;
+  --scrollbar-thumb: #c4c4d8;
+  --scrollbar-hover: #7c3aed88;
+}
+
+/* ─── Base ───────────────────────────────────────────────────────── */
+@layer base {
+  html { transition: background-color 0.25s ease; }
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-base);
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+  ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-hover); }
+}
+
+/* ─── Components ─────────────────────────────────────────────────── */
+@layer components {
+  .btn-primary {
+    @apply bg-[#7c3aed] text-white px-6 py-2.5 rounded-lg font-semibold hover:bg-[#6d28d9] transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-outline {
+    @apply border border-[#7c3aed] text-[#7c3aed] px-6 py-2.5 rounded-lg font-semibold hover:bg-[#7c3aed] hover:text-white transition-all duration-200;
+  }
+  .card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+  }
+  .input-field {
+    width: 100%;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    color: var(--text-base);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .input-field::placeholder { color: var(--text-dim); }
+  .input-field:focus { border-color: #7c3aed66; }
+  /* make <select> & <option> respect theme */
+  select.input-field { background-color: var(--bg-card); color: var(--text-base); }
+  option { background-color: var(--bg-card); color: var(--text-base); }
+
+  .badge-level {
+    @apply inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#7c3aed] text-white font-bold text-lg;
+  }
+}
+
+/* ─── Utility overrides using tokens ─────────────────────────────── */
+.text-theme-base  { color: var(--text-base); }
+.text-theme-muted { color: var(--text-muted); }
+.text-theme-dim   { color: var(--text-dim); }
+.bg-theme-card    { background-color: var(--bg-card); }
+.bg-theme-inset   { background-color: var(--bg-inset); }
+.border-theme     { border-color: var(--border); }
+
+/* ─── Tailwind overrides: remap hardcoded dark tokens to variables ── */
+/* These let existing className="text-white" etc. work in light mode  */
+[data-theme="light"] .text-white          { color: var(--text-base) !important; }
+[data-theme="light"] .text-gray-100       { color: #1f2937 !important; }
+[data-theme="light"] .text-gray-200       { color: #374151 !important; }
+[data-theme="light"] .text-gray-300       { color: #4b5563 !important; }
+[data-theme="light"] .text-gray-400       { color: #6b7280 !important; }
+[data-theme="light"] .text-gray-500       { color: #9ca3af !important; }
+[data-theme="light"] .text-gray-600       { color: #d1d5db !important; }
+
+[data-theme="light"] .bg-\[#12121a\]      { background-color: #ffffff !important; }
+[data-theme="light"] .bg-\[#0e0e18\]      { background-color: #ffffff !important; }
+[data-theme="light"] .bg-\[#1a1a27\]      { background-color: #f0f0f8 !important; }
+[data-theme="light"] .bg-\[#0d0d15\]      { background-color: #ffffff !important; }
+[data-theme="light"] .bg-\[#1e1e2e\]      { background-color: #e9e9f0 !important; }
+[data-theme="light"] .bg-\[#0d0d14\]      { background-color: #f0f0f8 !important; }
+
+[data-theme="light"] .border-\[#1e1e2e\]  { border-color: #e2e8f0 !important; }
+[data-theme="light"] .border-\[#2e2e45\]  { border-color: #d1d5db !important; }
+
+[data-theme="light"] .bg-solo-card        { background-color: #ffffff !important; }
+[data-theme="light"] .bg-solo-border      { background-color: #e9e9f0 !important; }
+[data-theme="light"] .border-solo-border  { border-color: #e2e8f0 !important; }
+
+/* Sidebar & nav in light */
+[data-theme="light"] aside,
+[data-theme="light"] nav.fixed {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* FeaturedPlans dark card backgrounds */
+[data-theme="light"] .bg-\[#0d0d15\]     { background-color: #ffffff !important; }
+
+/* ─── Smoke orbs ─────────────────────────────────────────────────── */
+.smoke-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+[data-theme="light"] .smoke-layer { opacity: 0.25; }
+
+.smoke-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0;
+  animation: smokeFloat linear infinite;
+  will-change: transform, opacity;
+}
+.smoke-orb:nth-child(1) {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, #7c3aed18 0%, transparent 70%);
+  top: -120px; left: -100px;
+  animation-duration: 28s; animation-delay: 0s;
+}
+.smoke-orb:nth-child(2) {
+  width: 380px; height: 380px;
+  background: radial-gradient(circle, #6d28d914 0%, transparent 70%);
+  top: 40%; right: -80px;
+  animation-duration: 34s; animation-delay: -10s;
+}
+.smoke-orb:nth-child(3) {
+  width: 280px; height: 280px;
+  background: radial-gradient(circle, #4c1d9510 0%, transparent 70%);
+  bottom: 10%; left: 30%;
+  animation-duration: 22s; animation-delay: -6s;
+}
+.smoke-orb:nth-child(4) {
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, #7c3aed0c 0%, transparent 70%);
+  top: 60%; left: 10%;
+  animation-duration: 40s; animation-delay: -18s;
+}
+@keyframes smokeFloat {
+  0%   { transform: translate(0, 0) scale(1);            opacity: 0; }
+  15%  { opacity: 1; }
+  50%  { transform: translate(30px, -60px) scale(1.08);  opacity: 1; }
+  85%  { opacity: 1; }
+  100% { transform: translate(-20px, -120px) scale(0.92); opacity: 0; }
+}
+
+/* ─── Smooth transitions (skip animated elements) ────────────────── */
+*, *::before, *::after {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.15s ease;
+}
+.smoke-orb, [class*="animate-"] { transition: none !important; }
